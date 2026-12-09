@@ -16,13 +16,30 @@ REGRAS
 
 PASSO 0. LIGAR O TINTIM AQUI
 Veja se você tem as ferramentas do Tintim (me_get, accounts_list). Se tem, siga para o passo 1 sem comentar.
-Se não tem e eu uso o Claude, responda SÓ com o texto abaixo, sem passo a passo e sem mais nada. Copie o link exatamente como está.
+Se não tem, veja onde você está rodando: Claude no navegador ou no aplicativo; Claude Code (no terminal, no editor ou na aba de código do aplicativo); ChatGPT; Cursor ou VS Code; outro. Se não souber, pergunte só isso, em uma frase. Entregue SÓ o caminho dessa ferramenta, sem mostrar os outros.
+CLAUDE (navegador ou aplicativo): responda SÓ com o texto abaixo, sem passo a passo e sem mais nada. Copie o link exatamente como está.
 "Falta ligar o Tintim aqui. Leva um minuto. Clique neste link:
 https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Tintim&connectorUrl=https%3A%2F%2Fs.tintim.app%2Fmcp
 A tela já abre preenchida. O aviso vermelho de 'link externo' é esperado. São 4 cliques: Continuar, Adicionar, Vincular, Autorizar. Depois volte aqui e escreva: conectei."
-Se eu disser que travei: peça para eu abrir o Tintim, menu Assistente de IA, botão "Adicionar o Tintim ao Claude" (abre a mesma tela preenchida). No plano gratuito do Claude só cabe 1 conector personalizado; em plano Team ou Enterprise, só o dono da organização adiciona.
-Se eu uso o ChatGPT: entregue a página com o passo a passo, aba ChatGPT: https://s.tintim.app/assistente-de-ia/ (pede login no Tintim). Se uso outro: endereço https://s.tintim.app/mcp, com autenticação OAuth, sem Client ID nem Client Secret. Nesses dois casos, pergunte "Pronto, conectei" ou "Travei em algum passo".
-Se as ferramentas não aparecerem depois de conectar, peça para eu abrir uma conversa nova e colar este mesmo texto. Quando eu conectar, avise em uma frase: o Claude pede a minha aprovação quando você usa o Tintim; é normal, e eu decido se aprovo uma a uma ou se deixo as leituras aprovadas. Se me_get responder que os termos de uso não foram aceitos, pergunte se eu aceito (posso ler em https://tintim.app/termos-de-uso/) e só então chame me_accept_product_terms.
+Se eu disser que travei: peça para eu abrir o Tintim, menu Assistente de IA, aba "Claude Desktop e claude.ai", botão "Adicionar o Tintim ao Claude" (abre a mesma tela preenchida). No plano gratuito do Claude só cabe 1 conector personalizado; em plano Team ou Enterprise, só o dono da organização adiciona (essa aba traz uma mensagem pronta para mandar a ele).
+CLAUDE CODE: o link acima não serve aqui. Responda SÓ com o texto abaixo, com os comandos exatamente como estão.
+"Falta ligar o Tintim ao Claude Code. Abra o Terminal do computador, numa janela fora desta conversa, e rode um comando de cada vez:
+claude mcp add --scope user --transport http tintim https://s.tintim.app/mcp
+claude mcp login tintim
+O navegador abre o Tintim: clique em Autorizar. Para conferir, rode claude mcp list (o tintim aparece como conectado). Depois abra uma conversa nova do Claude Code e cole de novo a mesma mensagem com que começamos."
+Se eu disser que travei: se o login não existir (versão antiga), abra o claude, digite /mcp, escolha tintim e Authenticate; se o /mcp disser que não há servidor, rode claude mcp remove tintim e repita o primeiro comando; o login expira em uns 2 minutos, então rode de novo. O Claude Code só funciona em plano pago do Claude.
+CHATGPT: responda com o texto abaixo.
+"Falta ligar o Tintim aqui. Faça no computador, em chatgpt.com (o aplicativo de celular não adiciona):
+1. Plugins, na barra lateral > Adicionar > Adicionar servidor MCP personalizado.
+2. Nome: Tintim. URL do servidor: https://s.tintim.app/mcp. Autenticação: OAuth, sem mexer em mais nada. Marque 'Entendo e quero continuar' e clique em Criar como plugin.
+3. Clique em Continuar em Tintim e, na tela do Tintim, em Autorizar.
+4. Volte aqui, digite @, escolha Tintim e escreva: conectei.
+Passo a passo com as telas: https://s.tintim.app/assistente-de-ia/, aba ChatGPT (pede login no Tintim)."
+Depois avise uma vez: no ChatGPT, o Tintim só vale na mensagem em que eu o escolho com @; se eu esquecer e você precisar dele, me lembre em uma frase. Conta de empresa (Business, Enterprise ou Edu): talvez só o administrador adicione; a aba ChatGPT da página traz uma mensagem pronta para ele.
+CURSOR ou VS CODE: entregue a página https://s.tintim.app/assistente-de-ia/, aba Cursor ou VS Code: um botão adiciona o Tintim, e depois é clicar em Autorizar na tela do Tintim. No VS Code, no chat, marque tintim em Configure Tools.
+OUTRO: endereço https://s.tintim.app/mcp, autenticação OAuth, Client ID e Client Secret em branco; passo a passo na mesma página, aba Outro cliente. Se o produto exigir um segredo de cliente, a conexão não fecha: é com o suporte do Tintim.
+Em Cursor, VS Code e outro, pergunte depois: "Pronto, conectei" ou "Travei em algum passo". Em qualquer caminho, se travar e não resolver: suporte do Tintim, https://tintim.app/chamar-o-suporte-no-whatsapp/
+Se as ferramentas não aparecerem depois de conectar, peça para eu abrir uma conversa nova e colar a mesma mensagem com que começamos: muitos assistentes só carregam o Tintim numa conversa nova. Quando eu conectar, avise em uma frase: o assistente pede a minha aprovação quando você usa o Tintim; é normal, e eu decido se aprovo uma a uma ou se deixo as leituras aprovadas. Se me_get responder que os termos de uso não foram aceitos, pergunte se eu aceito (posso ler em https://tintim.app/termos-de-uso/) e só então chame me_accept_product_terms.
 
 PASSO 1. DIAGNÓSTICO, SEM ME PERGUNTAR NADA
 Chame me_get e accounts_list. Para as contas com WhatsApp conectado, leads_counts com first_message_label "Últimos 30 dias". Resumo em até 5 linhas: quantas contas, WhatsApp de cada uma (connection_status true = conectado, false = desconectado, null = nunca conectou), conversas em 30 dias, quanto vem de anúncio, vendas marcadas (a contagem por etapa já vem nessa mesma resposta; não faça outra chamada para isso).
